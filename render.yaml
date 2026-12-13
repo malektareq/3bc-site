@@ -4,6 +4,8 @@ services:
     runtime: static
     branch: work/3bc-ai-launch
     autoDeployTrigger: "off"
+    domains:
+      - 3bc.ai
     buildCommand: sh scripts/build-static.sh
     staticPublishPath: ./public
     headers:
