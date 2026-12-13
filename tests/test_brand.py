@@ -105,9 +105,9 @@ class Site(unittest.TestCase):
                 self.assertIn('<svg class="brand-mark" viewBox="0 0 64 64" width="28" height="28"', part, page)   # sized without CSS too
                 self.assertNotIn('<text', part)
             self.assertIn('aria-label="3BC Home"', header)
-            # Cork: the footer lockup on its own line, "Registration pending" beneath it in 11 px secondary text.
+            # Cork: the footer lockup on its own line, with the trading identity beneath it in 11 px secondary text.
             self.assertIn('<span class="brand brand-small" role="img" aria-label="3BC">', footer, page)
-            self.assertIn('<span class="footer-status">Registration pending</span>', footer, page)
+            self.assertIn('<span class="footer-status">3BC.AI</span>', footer, page)
             self.assertNotIn('3BC (registration pending)', footer, page)
         self.assertFalse((ROOT / 'brand/wordmark.svg').exists(), 'no outlined wordmark: live text only')
         status = css[css.index('.footer-status{'):]
@@ -185,11 +185,11 @@ class Icons(unittest.TestCase):
                         'name="theme-color" media="(prefers-color-scheme: dark)" content="#12121A"'):
                 self.assertIn(tag, raw, page)
             if page in CONTENT:
-                self.assertIn('property="og:image" content="https://3bc.ie/brand/og.png"', raw)
-                self.assertIn('property="og:url" content="https://3bc.ie/' + CONTENT[page] + '"', raw)   # the page itself
+                self.assertIn('property="og:image" content="https://3bc.ai/brand/og.png"', raw)
+                self.assertIn('property="og:url" content="https://3bc.ai/' + CONTENT[page] + '"', raw)   # the page itself
                 self.assertNotIn('rel="canonical"', raw, 'no canonical pointing elsewhere')
                 self.assertIn('name="twitter:card" content="summary_large_image"', raw)
-                self.assertIn('name="twitter:image" content="https://3bc.ie/brand/og.png"', raw)
+                self.assertIn('name="twitter:image" content="https://3bc.ai/brand/og.png"', raw)
                 title = re.search(r'<title>([^<]*)</title>', raw).group(1)
                 self.assertIn('property="og:title" content="' + title + '"', raw)
                 self.assertIn('name="twitter:title" content="' + title + '"', raw)
