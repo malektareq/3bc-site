@@ -141,9 +141,10 @@ class SiteTests(unittest.TestCase):
         expected = set(ALL) | {
             'style.css', 'favicon.ico', 'favicon.svg', 'apple-touch-icon.png',
             'site.webmanifest', 'brand/mark.svg', 'brand/mark-16.svg',
-            'brand/icon-192.png', 'brand/icon-512.png', 'brand/og.png',
+            'brand/icon-192.png', 'brand/icon-512.png', 'brand/og.png', 'brand/email-mark.png',
         }
         self.assertEqual({str(path.relative_to(publish)) for path in publish.rglob('*') if path.is_file()}, expected)
+        self.assertEqual((publish/'brand/email-mark.png').read_bytes(), (ROOT/'brand/email-mark.png').read_bytes())
         self.assertEqual((ROOT/'CNAME').read_text().strip(), '3bc.ie')
         self.assertIn('autoDeployTrigger: "off"', (ROOT/'render.yaml').read_text())
     def test_review_notes_are_not_a_published_file(self):
