@@ -187,7 +187,7 @@ class Icons(unittest.TestCase):
             if page in CONTENT:
                 self.assertIn('property="og:image" content="https://3bc.ai/brand/og.png"', raw)
                 self.assertIn('property="og:url" content="https://3bc.ai/' + CONTENT[page] + '"', raw)   # the page itself
-                self.assertNotIn('rel="canonical"', raw, 'no canonical pointing elsewhere')
+                self.assertIn('rel="canonical" href="https://3bc.ai/' + CONTENT[page] + '"', raw)
                 self.assertIn('name="twitter:card" content="summary_large_image"', raw)
                 self.assertIn('name="twitter:image" content="https://3bc.ai/brand/og.png"', raw)
                 title = re.search(r'<title>([^<]*)</title>', raw).group(1)

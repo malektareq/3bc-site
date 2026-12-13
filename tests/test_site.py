@@ -1,4 +1,4 @@
-"""Dependency-free checks for the buildless, review-only 3BC site."""
+"""Dependency-free checks for the 3BC.AI static site."""
 from html.parser import HTMLParser
 from pathlib import Path
 from urllib.parse import urlparse, unquote
@@ -25,7 +25,7 @@ class SiteTests(unittest.TestCase):
         for name in ALL:
             self.assertLess((ROOT/name).stat().st_size, 100 * 1024, name)
         self.assertLess((ROOT/'style.css').stat().st_size, 100 * 1024)
-    def test_every_page_has_accessible_structure_and_release_hold(self):
+    def test_every_page_has_accessible_structure_and_correct_launch_state(self):
         for file in ALL:
             with self.subTest(page=file):
                 page=load(file); tags=page.tags; text=' '.join(page.text)
@@ -34,13 +34,16 @@ class SiteTests(unittest.TestCase):
                 self.assertTrue(any(t=='html' and a.get('lang')=='en' for t,a in tags))
                 self.assertTrue(any(t=='a' and a.get('href')=='#main' for t,a in tags))
                 self.assertTrue(any(t=='meta' and a.get('name')=='viewport' for t,a in tags))
-                self.assertTrue(any(t=='meta' and a.get('name')=='robots' and a.get('content')=='noindex, nofollow' for t,a in tags))
+                if file in {'404.html', REDIRECT}:
+                    self.assertTrue(any(t=='meta' and a.get('name')=='robots' and a.get('content')=='noindex, nofollow' for t,a in tags))
+                else:
+                    self.assertFalse(any(t=='meta' and a.get('name')=='robots' for t,a in tags))
                 self.assertIn('3BC.AI is a trading name of IREMITIFY LIMITED.', text)
                 self.assertIn('company number 17413640', text)
                 self.assertIn('20 Wenlock Road, London, England, N1 7GU', text)
                 self.assertNotIn('Registration pending', text)
                 self.assertIn("3BC's officers are AI systems under human oversight.", text)
-                self.assertIn('Private launch preview', text)
+                self.assertNotIn('Private launch preview', text)
                 self.assertTrue(all(a.get('aria-label') for t,a in tags if t=='nav'))
                 ids=[a['id'] for t,a in tags if 'id' in a]; self.assertEqual(len(ids),len(set(ids)))
                 levels=[int(t[1]) for t,a in tags if t in ('h1','h2','h3','h4','h5','h6')]
@@ -69,6 +72,9 @@ class SiteTests(unittest.TestCase):
                     if key not in attrs: continue
                     url=urlparse(attrs[key])
                     with self.subTest(page=file,url=attrs[key]):
+                        if attrs.get('rel')=='canonical' and file != REDIRECT:
+                            self.assertEqual(attrs[key], 'https://3bc.ai/' + ('' if file=='index.html' else file))
+                            continue
                         self.assertEqual(url.scheme, '')
                         self.assertFalse(url.netloc)
                         path=ROOT/(unquote(url.path).lstrip('/') or file)
