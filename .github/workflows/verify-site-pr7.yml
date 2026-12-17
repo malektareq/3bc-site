@@ -11,12 +11,12 @@ jobs:
       - name: Check out the exact approved PR commit
         uses: actions/checkout@v4
         with:
-          ref: ada2b195c79bf687bc150312bcfa85c63dc6b07d
+          ref: 81eb2cafec407757b6fd3f28af4a7a5567037be2
           persist-credentials: false
       - name: Test and build the website
         shell: bash
         env:
-          EXPECTED_REVISION: ada2b195c79bf687bc150312bcfa85c63dc6b07d
+          EXPECTED_REVISION: 81eb2cafec407757b6fd3f28af4a7a5567037be2
         run: |
           test "$(git rev-parse HEAD)" = "$EXPECTED_REVISION"
           git rev-parse HEAD
