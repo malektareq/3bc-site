@@ -38,7 +38,7 @@ class SiteTests(unittest.TestCase):
                     self.assertTrue(any(t=='meta' and a.get('name')=='robots' and a.get('content')=='noindex, nofollow' for t,a in tags))
                 else:
                     self.assertFalse(any(t=='meta' and a.get('name')=='robots' for t,a in tags))
-                self.assertIn('3BC.AI LTD is registered in England and Wales under', text)
+                self.assertEqual(text.count('3BC.AI LTD is registered in England and Wales under'), 1)
                 self.assertNotIn('IREMITIFY LIMITED', text)
                 self.assertIn('company number 17413640', text)
                 self.assertIn('20 Wenlock Road, London, England, N1 7GU', text)
