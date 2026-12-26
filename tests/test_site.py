@@ -38,8 +38,11 @@ class SiteTests(unittest.TestCase):
                     self.assertTrue(any(t=='meta' and a.get('name')=='robots' and a.get('content')=='noindex, nofollow' for t,a in tags))
                 else:
                     self.assertFalse(any(t=='meta' and a.get('name')=='robots' for t,a in tags))
-                self.assertIn('3BC.AI is a trading name of IREMITIFY LIMITED.', text)
-                self.assertIn('company number 17413640', text)
+                disclosure_text = ' '.join(text.split()).casefold()
+                self.assertEqual(disclosure_text.count('3bc.ai ltd is registered in england and wales under'), 1)
+                self.assertEqual(disclosure_text.count('17413640'), 1)
+                self.assertEqual(disclosure_text.count('registered office, 20 wenlock road'), 1)
+                self.assertNotIn('IREMITIFY LIMITED', text)
                 self.assertIn('20 Wenlock Road, London, England, N1 7GU', text)
                 self.assertNotIn('Registration pending', text)
                 self.assertIn("3BC's officers are AI systems under human oversight.", text)
