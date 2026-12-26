@@ -78,6 +78,9 @@ class SiteTests(unittest.TestCase):
                         if attrs.get('rel')=='canonical' and file != REDIRECT:
                             self.assertEqual(attrs[key], 'https://3bc.ai/' + ('' if file=='index.html' else file))
                             continue
+                        if file == 'contact.html' and tag == 'a' and key == 'href' and url.scheme == 'tel':
+                            self.assertEqual(attrs[key], 'tel:+443300570424')
+                            continue
                         self.assertEqual(url.scheme, '')
                         self.assertFalse(url.netloc)
                         path=ROOT/(unquote(url.path).lstrip('/') or file)
@@ -106,6 +109,8 @@ class SiteTests(unittest.TestCase):
         self.assertIn('United Kingdom', text['about.html'])
         self.assertIn('Tariq Mehmood', text['about.html'])
         self.assertIn('Email and SMS channels are being set up.', text['contact.html'])
+        self.assertIn('0330 057 0424', text['contact.html'])
+        self.assertIn('+44 330 057 0424', text['contact.html'])
         self.assertIn("Information Commissioner's Office", text['privacy.html'])
         self.assertIn('Client services require a separate agreement.', text['terms.html'])
         for page in PAGES:
